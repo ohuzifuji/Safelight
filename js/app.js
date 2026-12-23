@@ -19,12 +19,12 @@ const rich = t => esc(t).replace(/\*\*(.+?)\*\*([、。]?)/g, (_, w, end) => { /
   return `<span style="white-space:nowrap">${g ? `<button class="k" data-term="${g}">${w}</button>` : `<b class="k">${w}</b>`}${end}</span>`;
 });
 
-let toastTimer;
+let toastTimer, toastAt;
 /** ボタン付きのお知らせは、下のボタンを隠さないよう画面の上に出す */
 function toast(msg, label, fn) {
   const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${label ? `<button>${esc(label)}</button>` : ''}`; t.classList.add('on2'); t.classList.toggle('up', !!label);
   if (label) $('button', t).onclick = () => { t.classList.remove('on2'); fn(); };
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on2'), 5000);
+  toastAt = location.hash; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on2'), 5000);
 }
 
 // ---- 画像
@@ -321,6 +321,7 @@ const TAB = { photo: 'home', similar: 'home', quest: 'quests', tap: 'quests', re
 let from = 'home';
 async function render() {
   const mine = ++renderId, old = urls; urls = [];
+  if (location.hash !== toastAt) $('#toast').classList.remove('on2'); // 古い「元に戻す」で、完了した記録を消さないため
   let [name, id] = location.hash.slice(1).split('/'); if (!PAGES[name]) name = 'home';
   if (['home', 'rank', 'quests'].includes(name)) from = name;
   view.className = ''; document.body.className = '';
