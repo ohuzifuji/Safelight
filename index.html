@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0d">
+<meta name="description" content="好きな写真を読み解き、まねして撮り、フィルムに残す。写真をはじめる人のためのアプリ。">
+<title>Safelight</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Kurenaido&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view"></main>
+<nav id="nav" aria-label="メニュー" hidden>
+  <a href="#home">さがす</a><a href="#rank">ランキング</a>
+  <button id="plus" aria-label="写真を追加"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M14 5v18M5 14h18"/></svg></button>
+  <a href="#quests">クエスト</a><a href="#film">フィルム</a>
+</nav>
+<input type="file" id="addFile" accept="image/jpeg,image/png,image/webp" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
